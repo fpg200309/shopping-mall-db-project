@@ -1,0 +1,4 @@
+﻿customer_id,customer_name,order_count,customer_total_amount
+1,김현수,1,160000.0
+3,김일권,1,120000.0
+2,김진수,1,20000.0
