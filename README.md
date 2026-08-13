@@ -366,8 +366,60 @@ reports/category_sales_report.csv
 ```
 
 ---
+## 12. MySQL 백업 및 복구
 
-## 12. 프로젝트를 통해 학습한 점
+`mysqldump`를 사용해 `shopping_mall_db` 데이터베이스를 백업하고, 별도의 테스트 DB에 복구하는 실습을 진행했습니다.
+
+기존 데이터베이스를 직접 덮어쓰지 않고, `shopping_mall_db_restore_test` 데이터베이스를 새로 생성하여 복구 테스트를 진행했습니다.
+
+백업 파일은 아래 위치에 생성했습니다.
+
+```text
+backups/shopping_mall_db_backup.sql
+```
+
+백업 명령어는 다음과 같습니다.
+
+```cmd
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p --result-file=backups\shopping_mall_db_backup.sql shopping_mall_db
+```
+
+복구 테스트용 데이터베이스 생성 명령어는 다음과 같습니다.
+
+```cmd
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "DROP DATABASE IF EXISTS shopping_mall_db_restore_test; CREATE DATABASE shopping_mall_db_restore_test DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_unicode_ci;"
+```
+
+백업 파일 복구 명령어는 다음과 같습니다.
+
+```cmd
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p shopping_mall_db_restore_test < backups\shopping_mall_db_backup.sql
+```
+
+복구 후 아래 명령어로 테이블과 VIEW가 정상 생성되었는지 확인했습니다.
+
+```cmd
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "USE shopping_mall_db_restore_test; SHOW TABLES;"
+```
+
+확인한 주요 테이블과 VIEW는 다음과 같습니다.
+
+```text
+customers
+orders
+order_items
+products
+v_customer_order_summary
+v_order_detail
+v_order_summary
+v_product_sales_summary
+```
+
+이번 실습을 통해 MySQL 데이터베이스 백업 파일 생성과 복구 검증 흐름을 확인했습니다.
+
+---
+
+## 13. 프로젝트를 통해 학습한 점
 
 이 프로젝트를 통해 MySQL 기반 데이터베이스 설계부터 SQL 분석, Python 리포트 자동화까지 하나의 흐름으로 경험했습니다.
 
@@ -379,7 +431,7 @@ reports/category_sales_report.csv
 
 ---
 
-## 13. 핵심 정리
+## 14. 핵심 정리
 
 * MySQL 기반 쇼핑몰 데이터베이스 설계
 * 회원, 상품, 주문, 주문상세 테이블 구성
