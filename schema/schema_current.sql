@@ -78,11 +78,11 @@ INSERT INTO customers (
     email,
     phone
 ) VALUES
-('김현수', 'fog200309@naver.com', '01071992349'),
-('김진수', 'fog200308@gmail.com', '01092772349'),
-('김일권', 'fog1974@gmail.com', '01068782349'),
-('최현숙', 'fog9277@naver.com', '01064327405'),
-('박지훈', 'fog8192@naver.com', NULL);
+('김현수', 'fo234345@naver.com', '01011111349'),
+('김덕수', 'fo23200308@gmail.com', '01022222249'),
+('김자권', 'dffog1974@gmail.com', '01047622349'),
+('최너굴', 'fogwer9277@naver.com', '01023337405'),
+('박지가', 'fog8192@naver.com', NULL);
 
 INSERT INTO products (
     product_name,
