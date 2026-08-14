@@ -21,6 +21,9 @@
 * python-dotenv
 * INDEX
 * EXPLAIN
+* mysqldump
+* MySQL Backup / Restore
+* Windows Batch Script
 
 ---
 
@@ -416,6 +419,35 @@ v_product_sales_summary
 ```
 
 이번 실습을 통해 MySQL 데이터베이스 백업 파일 생성과 복구 검증 흐름을 확인했습니다.
+
+---
+
+### 백업 및 복구 스크립트
+
+반복적으로 긴 백업/복구 명령어를 입력하지 않기 위해 Windows 배치 파일을 작성했습니다.
+
+| 파일명 | 설명 |
+|---|---|
+| `scripts/backup_mysql.bat` | `shopping_mall_db` 데이터베이스 백업 |
+| `scripts/restore_mysql_test.bat` | 백업 파일을 테스트 DB에 복구 |
+
+백업 스크립트 실행 명령어는 다음과 같습니다.
+
+```cmd
+scripts\backup_mysql.bat
+```
+
+복구 테스트 스크립트 실행 명령어는 다음과 같습니다.
+
+```cmd
+scripts\restore_mysql_test.bat
+```
+
+복구 스크립트는 기존 DB를 직접 덮어쓰지 않고, `shopping_mall_db_restore_test` 데이터베이스를 새로 생성한 뒤 백업 파일을 복구합니다.
+
+복구 후 MySQL Workbench 또는 `SHOW TABLES` 명령어를 통해 테이블과 VIEW가 정상 생성되었는지 확인했습니다.
+
+이번 작업을 통해 `mysqldump` 기반 백업 파일 생성, 테스트 DB 복구, 백업/복구 스크립트화를 실습했습니다.
 
 ---
 
